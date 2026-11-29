@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${'Solicitud ' + s.codigoSeguimiento})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container ancho-860">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Solicitud <span th:text="${s.codigoSeguimiento}">SOL-2026-0001</span></h1>
+        <a th:href="@{/estudiante/solicitudes}" class="btn btn-outline-secondary">Volver a mis solicitudes</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="text-muted">Estado actual:</span>
+                <span class="badge fs-6" th:classappend="'estado-' + ${s.estadoActual.nombre}"
+                      th:text="${s.estadoActual.etiqueta}">Pendiente</span>
+                <span class="text-muted small" th:text="${s.estadoActual.descripcion}">Descripción del estado</span>
+            </div>
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Tipo de solicitud</dt>
+                <dd class="col-sm-8" th:text="${s.tipoSolicitud.nombre}">Constancia de estudios</dd>
+                <dt class="col-sm-4">Área responsable</dt>
+                <dd class="col-sm-8" th:text="${s.tipoSolicitud.area.nombre}">Secretaría Académica</dd>
+                <dt class="col-sm-4">Fecha de registro</dt>
+                <dd class="col-sm-8" th:text="${#temporals.format(s.fechaRegistro, 'dd/MM/yyyy HH:mm')}">01/12/2026 10:00</dd>
+                <dt class="col-sm-4">Responsable</dt>
+                <dd class="col-sm-8" th:text="${s.responsable != null} ? ${s.responsable.nombreCompleto} : 'Sin asignar'">Sin asignar</dd>
+                <dt class="col-sm-4">Fecha de cierre</dt>
+                <dd class="col-sm-8" th:text="${s.fechaCierre != null} ? ${#temporals.format(s.fechaCierre, 'dd/MM/yyyy HH:mm')} : '—'">—</dd>
+                <dt class="col-sm-4">Descripción</dt>
+                <dd class="col-sm-8 texto-multilinea" th:text="${s.descripcion}">Descripción</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header fw-semibold">Archivos adjuntos</div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item text-muted" th:if="${#lists.isEmpty(adjuntos)}">Sin archivos adjuntos</li>
+            <li class="list-group-item d-flex justify-content-between align-items-center" th:each="a : ${adjuntos}">
+                <span><span th:text="${a.nombreArchivo}">archivo.pdf</span>
+                    <small class="text-muted" th:text="'(' + ${a.tamanoLegible} + ')'">(120 KB)</small></span>
+                <a th:href="@{/estudiante/solicitudes/{id}/adjuntos/{ida}(id=${s.idSolicitud},ida=${a.idAdjunto})}"
+                   class="btn btn-sm btn-outline-primary">Descargar</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div class="card-header fw-semibold">Historial de la solicitud</div>
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>Fecha y hora</th>
+                    <th>Evento</th>
+                    <th>Estado</th>
+                    <th>Usuario</th>
+                    <th>Detalle</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="h : ${historial}">
+                    <td class="text-nowrap" th:text="${#temporals.format(h.fechaEvento, 'dd/MM/yyyy HH:mm:ss')}">01/12/2026 10:00:00</td>
+                    <td th:text="${h.eventoLegible}">Registro</td>
+                    <td><span class="badge" th:classappend="'estado-' + ${h.estado.nombre}"
+                              th:text="${h.estado.etiqueta}">Pendiente</span></td>
+                    <td th:text="${h.usuario.username}">jperez</td>
+                    <td class="small" th:text="${h.observacion} ?: '—'">Detalle</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

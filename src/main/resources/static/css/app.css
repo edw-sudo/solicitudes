@@ -11,3 +11,11 @@ body { background: #f5f7fa; }
         .table thead th { background: #e2e8f0; font-weight: 600; }
         .badge-activo { background: #2f855a; }
         .badge-inactivo { background: #718096; }
+
+/* Sprint 2: estados de la solicitud (Tabla 16) */
+.estado-PENDIENTE  { background: #b7791f; }
+.estado-EN_PROCESO { background: #2b6cb0; }
+.estado-OBSERVADA  { background: #c53030; }
+.estado-ATENDIDA   { background: #2f855a; }
+.estado-CERRADA    { background: #4a5568; }
+.texto-multilinea  { white-space: pre-line; }

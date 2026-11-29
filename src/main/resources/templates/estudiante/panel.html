@@ -5,11 +5,26 @@
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <main class="container">
     <h1 class="h3 mb-3">Panel del estudiante</h1>
-    <div class="card">
-        <div class="card-body">
-            <p class="mb-1">Bienvenido(a), <strong th:text="${usuarioActual}">usuario</strong>.</p>
-            <p class="text-muted mb-0">El registro y el seguimiento de solicitudes se habilitarán en el
-                Sprint 3 (Registro y Seguimiento de Solicitudes).</p>
+    <p>Bienvenido(a), <strong th:text="${usuarioActual}">usuario</strong>.</p>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5">Registrar una solicitud</h2>
+                    <p class="text-muted">Elija el trámite, describa lo que necesita y adjunte sus documentos.
+                        Recibirá un código de seguimiento.</p>
+                    <a th:href="@{/estudiante/solicitudes/nueva}" class="btn btn-primary">Nueva solicitud</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5">Mis solicitudes</h2>
+                    <p class="text-muted">Consulte el estado actual y el historial de sus trámites.</p>
+                    <a th:href="@{/estudiante/solicitudes}" class="btn btn-outline-primary">Ver mis solicitudes</a>
+                </div>
+            </div>
         </div>
     </div>
 </main>

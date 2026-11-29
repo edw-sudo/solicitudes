@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nueva solicitud')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container ancho-720">
+    <h1 class="h3 mb-3">Nueva solicitud</h1>
+
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <form th:object="${form}" th:action="@{/estudiante/solicitudes/nueva}" method="post"
+          enctype="multipart/form-data" class="card card-body" novalidate>
+
+        <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger">
+            <p class="mb-0" th:each="e : ${#fields.globalErrors()}" th:text="${e}">Error</p>
+        </div>
+
+        <div class="mb-3">
+            <label for="idTipoSolicitud" class="form-label">Tipo de solicitud</label>
+            <select th:field="*{idTipoSolicitud}" class="form-select" th:errorclass="is-invalid">
+                <option value="">Seleccione un tipo</option>
+                <option th:each="t : ${tipos}" th:value="${t.idTipoSolicitud}"
+                        th:text="${t.nombre} + ' — ' + ${t.area.nombre}">Constancia de estudios</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{idTipoSolicitud}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <textarea th:field="*{descripcion}" class="form-control" th:errorclass="is-invalid" rows="5"
+                      maxlength="2000" placeholder="Indique qué necesita y para qué lo necesita"></textarea>
+            <div class="invalid-feedback" th:errors="*{descripcion}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="archivos" class="form-label">Archivos de soporte (opcional)</label>
+            <input type="file" id="archivos" name="archivos" multiple accept=".pdf,.jpg,.jpeg,.png"
+                   class="form-control" th:classappend="${errorArchivos != null} ? 'is-invalid'"
+                   data-max-bytes="5242880" th:attr="data-max-files=${maximoAdjuntos}">
+            <div class="invalid-feedback" th:text="${errorArchivos}">Error del archivo</div>
+            <div id="archivos-aviso" class="text-danger small d-none" role="alert"></div>
+            <div class="form-text" th:text="'PDF, JPG o PNG; máximo ' + ${maximoAdjuntos} + ' archivos de hasta 5 MB cada uno.'">
+                PDF, JPG o PNG; máximo 3 archivos de hasta 5 MB cada uno.</div>
+            <div class="form-text text-warning" th:if="${#fields.hasAnyErrors() or errorArchivos != null}">
+                Por seguridad, vuelva a seleccionar los archivos antes de enviar.</div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Registrar solicitud</button>
+            <a th:href="@{/estudiante/solicitudes}" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

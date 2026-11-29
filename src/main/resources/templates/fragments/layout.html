@@ -26,6 +26,10 @@
                     <li class="nav-item"><a class="nav-link" th:href="@{/admin/tipos}">Tipos de solicitud</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/admin/auditoria}">Auditoría</a></li>
                 </th:block>
+                <th:block th:if="${rolActual == 'ESTUDIANTE'}">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/estudiante/solicitudes}">Mis solicitudes</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/estudiante/solicitudes/nueva}">Nueva solicitud</a></li>
+                </th:block>
             </ul>
             <span class="navbar-text text-white me-3" th:if="${usuarioActual != null}">
                 <span th:text="${usuarioActual}">usuario</span>
