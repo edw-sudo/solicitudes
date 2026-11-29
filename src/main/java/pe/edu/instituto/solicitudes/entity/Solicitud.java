@@ -1,6 +1,7 @@
 package pe.edu.instituto.solicitudes.entity;
 
 import jakarta.persistence.*;
+import java.time.Duration;
 import java.time.LocalDateTime;
 
 /** Solicitud administrativa de un estudiante (tabla solicitud). RF-04, RF-05, RF-07, RF-08. */
@@ -51,6 +52,20 @@ public class Solicitud {
 
     public boolean perteneceA(String username) {
         return solicitante != null && solicitante.getUsername().equals(username);
+    }
+
+    public boolean estaEn(String nombreEstado) {
+        return estadoActual != null && estadoActual.getNombre().equals(nombreEstado);
+    }
+
+    public boolean tieneResponsable(Long idUsuario) {
+        return responsable != null && responsable.getIdUsuario().equals(idUsuario);
+    }
+
+    /** Días desde el registro hasta el cierre (o hasta hoy si sigue abierta). */
+    public long getDiasTranscurridos() {
+        LocalDateTime fin = fechaCierre != null ? fechaCierre : LocalDateTime.now();
+        return fechaRegistro == null ? 0 : Duration.between(fechaRegistro, fin).toDays();
     }
 
     // ---------- Getters y setters ----------

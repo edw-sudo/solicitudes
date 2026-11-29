@@ -26,7 +26,8 @@ import pe.edu.instituto.solicitudes.service.SolicitudService.ArchivoDescargado;
 import pe.edu.instituto.solicitudes.web.form.SolicitudForm;
 
 /**
- * Registro y seguimiento de solicitudes por el estudiante (Sprint 2: CU-11 a CU-13).
+ * Registro y seguimiento de solicitudes por el estudiante (Sprint 2: CU-11 a CU-13)
+ * y respuesta a observaciones (Sprint 3: CU-18).
  * Solo ESTUDIANTE (ver SecurityConfig: /estudiante/**).
  */
 @Controller
@@ -94,7 +95,23 @@ public class EstudianteSolicitudController {
         model.addAttribute("s", s);
         model.addAttribute("adjuntos", solicitudService.adjuntosDe(id));
         model.addAttribute("historial", solicitudService.historialDe(id));
+        model.addAttribute("observaciones", solicitudService.observacionesDe(id));
+        model.addAttribute("maximoAdjuntos", SolicitudService.MAXIMO_ADJUNTOS);
         return "estudiante/solicitudes/detalle";
+    }
+
+    /** CU-18 Subsanar observación: respuesta y/o nuevos adjuntos cuando la solicitud está Observada. */
+    @PostMapping("/{id}/subsanar")
+    public String subsanar(@PathVariable Long id, @RequestParam(defaultValue = "") String comentario,
+                           @RequestParam(value = "archivos", required = false) List<MultipartFile> archivos,
+                           Authentication auth, RedirectAttributes flash) {
+        try {
+            solicitudService.subsanar(auth.getName(), id, comentario, archivos);
+            flash.addFlashAttribute("ok", "Respuesta enviada. El responsable revisará la información.");
+        } catch (ReglaNegocioException e) {
+            flash.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/estudiante/solicitudes/" + id;
     }
 
     /** Descarga de un adjunto propio (el bucket de Storage es privado). */

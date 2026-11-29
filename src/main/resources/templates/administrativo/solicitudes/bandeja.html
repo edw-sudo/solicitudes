@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Bandeja de solicitudes')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <h1 class="h3 mb-1">Bandeja de solicitudes</h1>
+    <p class="text-muted small mb-3">Solicitudes de los estudiantes en orden de llegada (RF-09).</p>
+
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <!-- CU-14 Revisar bandeja -->
+    <form th:action="@{/administrativo/solicitudes}" method="get" class="card card-body mb-3">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-2">
+                <label for="codigo" class="form-label small mb-1">Código</label>
+                <input type="text" id="codigo" name="codigo" th:value="${codigo}" class="form-control"
+                       placeholder="SOL-2026-0001" maxlength="20">
+            </div>
+            <div class="col-md-3">
+                <label for="tipo" class="form-label small mb-1">Tipo de solicitud</label>
+                <select id="tipo" name="tipo" class="form-select">
+                    <option value="">Todos</option>
+                    <option th:each="t : ${tipos}" th:value="${t.idTipoSolicitud}" th:text="${t.nombre}"
+                            th:selected="${t.idTipoSolicitud == tipo}">Tipo</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label for="estado" class="form-label small mb-1">Estado</label>
+                <select id="estado" name="estado" class="form-select">
+                    <option value="ABIERTAS" th:selected="${estado == 'ABIERTAS'}">Abiertas</option>
+                    <option value="TODOS" th:selected="${estado == 'TODOS'}">Todos</option>
+                    <option th:each="e : ${estados}" th:value="${e.nombre}" th:text="${e.etiqueta}"
+                            th:selected="${e.nombre == estado}">Estado</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label for="desde" class="form-label small mb-1">Desde</label>
+                <input type="date" id="desde" name="desde" th:value="${desde}" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <label for="hasta" class="form-label small mb-1">Hasta</label>
+                <input type="date" id="hasta" name="hasta" th:value="${hasta}" class="form-control">
+            </div>
+            <div class="col-md-1 d-grid">
+                <button type="submit" class="btn btn-secondary">Filtrar</button>
+            </div>
+        </div>
+        <div class="mt-2 d-flex gap-3 small">
+            <span class="text-muted">Responsable:</span>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="alcance" id="alc-todas" value="TODAS"
+                       th:checked="${alcance == 'TODAS'}">
+                <label class="form-check-label" for="alc-todas">Todas</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="alcance" id="alc-mias" value="MIAS"
+                       th:checked="${alcance == 'MIAS'}">
+                <label class="form-check-label" for="alc-mias">Asignadas a mí</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="alcance" id="alc-sin" value="SIN_ASIGNAR"
+                       th:checked="${alcance == 'SIN_ASIGNAR'}">
+                <label class="form-check-label" for="alc-sin">Sin asignar</label>
+            </div>
+        </div>
+    </form>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Estudiante</th>
+                    <th>Tipo de solicitud</th>
+                    <th>Fecha de registro</th>
+                    <th class="text-center">Días</th>
+                    <th>Estado</th>
+                    <th>Responsable</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(solicitudes)}">
+                    <td colspan="8" class="text-center text-muted py-4">No hay solicitudes para los filtros elegidos</td>
+                </tr>
+                <tr th:each="s : ${solicitudes}">
+                    <td class="fw-semibold text-nowrap" th:text="${s.codigoSeguimiento}">SOL-2026-0001</td>
+                    <td th:text="${s.solicitante.nombreCompleto}">Juan Pérez</td>
+                    <td>
+                        <span th:text="${s.tipoSolicitud.nombre}">Constancia de estudios</span><br>
+                        <small class="text-muted" th:text="${s.tipoSolicitud.area.nombre}">Secretaría Académica</small>
+                    </td>
+                    <td class="text-nowrap" th:text="${#temporals.format(s.fechaRegistro, 'dd/MM/yyyy HH:mm')}">01/12/2026 10:00</td>
+                    <td class="text-center" th:text="${s.diasTranscurridos}">0</td>
+                    <td><span class="badge" th:classappend="'estado-' + ${s.estadoActual.nombre}"
+                              th:text="${s.estadoActual.etiqueta}">Pendiente</span></td>
+                    <td th:text="${s.responsable != null} ? ${s.responsable.username} : 'Sin asignar'">Sin asignar</td>
+                    <td class="text-end">
+                        <a th:href="@{/administrativo/solicitudes/{id}(id=${s.idSolicitud})}"
+                           class="btn btn-sm btn-outline-primary"
+                           th:text="${s.estadoActual.esFinal} ? 'Ver' : 'Atender'">Atender</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <p class="text-muted small mt-2" th:text="${#lists.size(solicitudes)} + ' solicitud(es)'">0 solicitud(es)</p>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

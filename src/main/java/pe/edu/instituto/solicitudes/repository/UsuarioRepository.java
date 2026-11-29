@@ -35,4 +35,12 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     List<Usuario> buscar(@Param("texto") String texto,
                          @Param("rol") String rol,
                          @Param("activo") Boolean activo);
+
+    /** Responsables a los que se puede asignar o derivar una solicitud (CU-15). */
+    @Query("""
+           SELECT u FROM Usuario u
+           WHERE u.rol.nombre = :rol AND u.activo = true
+           ORDER BY u.apellidos, u.nombres
+           """)
+    List<Usuario> activosConRol(@Param("rol") String rol);
 }

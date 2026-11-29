@@ -4,12 +4,35 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <main class="container">
-    <h1 class="h3 mb-3">Panel del personal administrativo</h1>
-    <div class="card">
-        <div class="card-body">
-            <p class="mb-1">Bienvenido(a), <strong th:text="${usuarioActual}">usuario</strong>.</p>
-            <p class="text-muted mb-0">La bandeja de solicitudes, la derivación y el cambio de estados
-                se habilitarán en el Sprint 4 (Gestión Administrativa).</p>
+    <h1 class="h3 mb-1">Panel del personal administrativo</h1>
+    <p class="text-muted mb-4">Bienvenido(a), <strong th:text="${usuarioActual}">usuario</strong>.</p>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5">Bandeja de solicitudes</h2>
+                    <p class="text-muted">Revisar las solicitudes abiertas, asignarlas y filtrarlas por tipo, estado o fecha.</p>
+                    <a th:href="@{/administrativo/solicitudes}" class="btn btn-primary">Ir a la bandeja</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5">Asignadas a mí</h2>
+                    <p class="text-muted">Atender, observar, derivar y cerrar las solicitudes a su cargo.</p>
+                    <a th:href="@{/administrativo/solicitudes(alcance='MIAS')}" class="btn btn-primary">Ver mis asignadas</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5">Sin asignar</h2>
+                    <p class="text-muted">Solicitudes pendientes que todavía no tienen responsable.</p>
+                    <a th:href="@{/administrativo/solicitudes(alcance='SIN_ASIGNAR')}" class="btn btn-primary">Ver sin asignar</a>
+                </div>
+            </div>
         </div>
     </div>
 </main>

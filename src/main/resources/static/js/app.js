@@ -33,3 +33,23 @@ document.addEventListener('change', function (e) {
         if (aviso) { aviso.textContent = ''; aviso.classList.add('d-none'); }
     }
 });
+
+// Sprint 3: evita el doble envío. Al enviar un formulario POST, su botón queda deshabilitado.
+document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (e.defaultPrevented || (form.method || '').toLowerCase() !== 'post') return;
+    form.querySelectorAll('button[type="submit"]').forEach(function (b) {
+        b.disabled = true;
+        b.dataset.textoOriginal = b.textContent;
+        b.textContent = 'Procesando...';
+    });
+});
+
+// Al volver con el botón Atrás del navegador, los botones se habilitan otra vez.
+window.addEventListener('pageshow', function () {
+    document.querySelectorAll('button[data-texto-original]').forEach(function (b) {
+        b.disabled = false;
+        b.textContent = b.dataset.textoOriginal;
+        delete b.dataset.textoOriginal;
+    });
+});

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${'Atender ' + s.codigoSeguimiento})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Solicitud <span th:text="${s.codigoSeguimiento}">SOL-2026-0001</span></h1>
+        <a th:href="@{/administrativo/solicitudes}" class="btn btn-outline-secondary">Volver a la bandeja</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <div class="row g-3">
+        <!-- Datos, adjuntos y trazabilidad -->
+        <div class="col-lg-8">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="text-muted">Estado actual:</span>
+                        <span class="badge fs-6" th:classappend="'estado-' + ${s.estadoActual.nombre}"
+                              th:text="${s.estadoActual.etiqueta}">Pendiente</span>
+                        <span class="text-muted small" th:text="${s.estadoActual.descripcion}">Descripción</span>
+                    </div>
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Estudiante</dt>
+                        <dd class="col-sm-8">
+                            <span th:text="${s.solicitante.nombreCompleto}">Juan Pérez</span>
+                            <small class="text-muted" th:text="'(' + ${s.solicitante.codigoEstudiante ?: s.solicitante.username} + ')'">(código)</small>
+                        </dd>
+                        <dt class="col-sm-4">Correo</dt>
+                        <dd class="col-sm-8" th:text="${s.solicitante.correo}">correo@instituto.edu.pe</dd>
+                        <dt class="col-sm-4">Tipo de solicitud</dt>
+                        <dd class="col-sm-8" th:text="${s.tipoSolicitud.nombre}">Constancia de estudios</dd>
+                        <dt class="col-sm-4">Área responsable</dt>
+                        <dd class="col-sm-8" th:text="${s.tipoSolicitud.area.nombre}">Secretaría Académica</dd>
+                        <dt class="col-sm-4">Fecha de registro</dt>
+                        <dd class="col-sm-8" th:text="${#temporals.format(s.fechaRegistro, 'dd/MM/yyyy HH:mm')}">01/12/2026 10:00</dd>
+                        <dt class="col-sm-4">Responsable</dt>
+                        <dd class="col-sm-8" th:text="${s.responsable != null} ? ${s.responsable.nombreCompleto} : 'Sin asignar'">Sin asignar</dd>
+                        <dt class="col-sm-4">Fecha de cierre</dt>
+                        <dd class="col-sm-8" th:text="${s.fechaCierre != null} ? ${#temporals.format(s.fechaCierre, 'dd/MM/yyyy HH:mm')} : '—'">—</dd>
+                        <dt class="col-sm-4">Días transcurridos</dt>
+                        <dd class="col-sm-8" th:text="${s.diasTranscurridos}">0</dd>
+                        <dt class="col-sm-4">Descripción</dt>
+                        <dd class="col-sm-8 texto-multilinea" th:text="${s.descripcion}">Descripción</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header fw-semibold">Archivos adjuntos</div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item text-muted" th:if="${#lists.isEmpty(adjuntos)}">Sin archivos adjuntos</li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center" th:each="a : ${adjuntos}">
+                        <span><span th:text="${a.nombreArchivo}">archivo.pdf</span>
+                            <small class="text-muted" th:text="'(' + ${a.tamanoLegible} + ', ' + ${a.usuarioCarga.username} + ')'">(120 KB)</small></span>
+                        <a th:href="@{/administrativo/solicitudes/{id}/adjuntos/{ida}(id=${s.idSolicitud},ida=${a.idAdjunto})}"
+                           class="btn btn-sm btn-outline-primary">Descargar</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header fw-semibold">Observaciones</div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item text-muted" th:if="${#lists.isEmpty(observaciones)}">Sin observaciones</li>
+                    <li class="list-group-item" th:each="o : ${observaciones}">
+                        <div class="small text-muted">
+                            <span th:text="${#temporals.format(o.fechaRegistro, 'dd/MM/yyyy HH:mm')}">01/12/2026 10:00</span> ·
+                            <span th:text="${o.usuario.username}">usuario</span>
+                        </div>
+                        <div class="texto-multilinea" th:text="${o.descripcion}">Observación</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card mb-3" th:unless="${#lists.isEmpty(asignaciones)}">
+                <div class="card-header fw-semibold">Asignaciones y derivaciones</div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                        <tr><th>Fecha y hora</th><th>Asignado por</th><th>Responsable</th><th>Motivo</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="a : ${asignaciones}">
+                            <td class="text-nowrap" th:text="${#temporals.format(a.fechaAsignacion, 'dd/MM/yyyy HH:mm')}">01/12/2026 10:00</td>
+                            <td th:text="${a.usuarioOrigen.username}">origen</td>
+                            <td th:text="${a.usuarioDestino.username}">destino</td>
+                            <td class="small" th:text="${a.motivo} ?: '—'">—</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CU-18 Consultar trazabilidad (PB-13) -->
+            <div class="card">
+                <div class="card-header fw-semibold">Trazabilidad de la solicitud</div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                        <tr><th>Fecha y hora</th><th>Evento</th><th>Estado</th><th>Usuario</th><th>Detalle</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="h : ${historial}">
+                            <td class="text-nowrap" th:text="${#temporals.format(h.fechaEvento, 'dd/MM/yyyy HH:mm:ss')}">01/12/2026 10:00:00</td>
+                            <td th:text="${h.eventoLegible}">Registro</td>
+                            <td><span class="badge" th:classappend="'estado-' + ${h.estado.nombre}"
+                                      th:text="${h.estado.etiqueta}">Pendiente</span></td>
+                            <td th:text="${h.usuario.username}">usuario</td>
+                            <td class="small" th:text="${h.observacion} ?: '—'">Detalle</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Acciones según el estado y el rol -->
+        <div class="col-lg-4">
+            <div class="card mb-3" th:if="${puedeAsignar}">
+                <div class="card-header fw-semibold"
+                     th:text="${s.responsable == null} ? 'Asignar responsable' : 'Derivar solicitud'">Asignar responsable</div>
+                <form th:action="@{/administrativo/solicitudes/{id}/asignar(id=${s.idSolicitud})}" method="post" class="card-body">
+                    <div class="mb-2">
+                        <label for="idResponsable" class="form-label small mb-1">Responsable</label>
+                        <select id="idResponsable" name="idResponsable" class="form-select" required>
+                            <option value="">Seleccione</option>
+                            <th:block th:each="u : ${responsables}">
+                                <option th:if="${s.responsable == null or u.idUsuario != s.responsable.idUsuario}"
+                                        th:value="${u.idUsuario}"
+                                        th:text="${u.nombreCompleto} + ' (' + ${u.username} + (${u.area != null} ? ' — ' + ${u.area.nombre} : '') + ')'">Usuario</option>
+                            </th:block>
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label for="motivo" class="form-label small mb-1"
+                               th:text="${s.responsable == null} ? 'Motivo (opcional)' : 'Motivo de la derivación'">Motivo</label>
+                        <textarea id="motivo" name="motivo" class="form-control" rows="2" maxlength="1000"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100"
+                            th:text="${s.responsable == null} ? 'Asignar' : 'Derivar'">Asignar</button>
+                </form>
+            </div>
+
+            <div class="card mb-3" th:unless="${#lists.isEmpty(cambiosPermitidos)}">
+                <div class="card-header fw-semibold">Actualizar estado</div>
+                <form th:action="@{/administrativo/solicitudes/{id}/estado(id=${s.idSolicitud})}" method="post" class="card-body">
+                    <div class="mb-2">
+                        <label for="nuevoEstado" class="form-label small mb-1">Nuevo estado</label>
+                        <select id="nuevoEstado" name="nuevoEstado" class="form-select" required>
+                            <option value="">Seleccione</option>
+                            <th:block th:each="e : ${estados}">
+                                <option th:if="${#lists.contains(cambiosPermitidos, e.nombre)}"
+                                        th:value="${e.nombre}" th:text="${e.etiqueta}">Estado</option>
+                            </th:block>
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label for="comentario" class="form-label small mb-1">Comentario</label>
+                        <textarea id="comentario" name="comentario" class="form-control" rows="2" maxlength="1000"></textarea>
+                        <div class="form-text">Obligatorio al observar: indique qué debe subsanar el estudiante.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Actualizar estado</button>
+                </form>
+            </div>
+
+            <div class="card mb-3" th:if="${puedeCerrar}">
+                <div class="card-header fw-semibold">Cerrar solicitud</div>
+                <form th:action="@{/administrativo/solicitudes/{id}/cerrar(id=${s.idSolicitud})}" method="post" class="card-body"
+                      data-confirm="¿Cerrar la solicitud {nombre}? Después no admite cambios."
+                      th:attr="data-nombre=${s.codigoSeguimiento}">
+                    <div class="mb-2">
+                        <label for="comentarioCierre" class="form-label small mb-1">Comentario (opcional)</label>
+                        <textarea id="comentarioCierre" name="comentario" class="form-control" rows="2" maxlength="1000"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100">Cerrar solicitud</button>
+                </form>
+            </div>
+
+            <div class="card mb-3" th:if="${puedeObservar}">
+                <div class="card-header fw-semibold">Registrar observación</div>
+                <form th:action="@{/administrativo/solicitudes/{id}/observaciones(id=${s.idSolicitud})}" method="post" class="card-body">
+                    <div class="mb-2">
+                        <label for="descripcion" class="form-label small mb-1">Observación de la atención</label>
+                        <textarea id="descripcion" name="descripcion" class="form-control" rows="3" maxlength="1000" required></textarea>
+                        <div class="form-text">Deja constancia de la atención y no cambia el estado. Para pedir al
+                            estudiante que subsane algo, use <strong>Actualizar estado → Observada</strong>.</div>
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary w-100">Registrar observación</button>
+                </form>
+            </div>
+
+            <div class="alert alert-secondary small" th:if="${s.estadoActual.esFinal}">
+                La solicitud está cerrada y no admite cambios.
+            </div>
+            <div class="alert alert-light border small"
+                 th:if="${!s.estadoActual.esFinal and !puedeAsignar and #lists.isEmpty(cambiosPermitidos) and !puedeCerrar and !puedeObservar}">
+                Esta solicitud está asignada a otro responsable. Puede consultarla, pero no modificarla.
+            </div>
+        </div>
+    </div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

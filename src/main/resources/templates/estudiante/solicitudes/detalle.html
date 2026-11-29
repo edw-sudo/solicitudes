@@ -49,6 +49,42 @@
         </ul>
     </div>
 
+    <div class="card mb-3">
+        <div class="card-header fw-semibold">Observaciones</div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item text-muted" th:if="${#lists.isEmpty(observaciones)}">Sin observaciones</li>
+            <li class="list-group-item" th:each="o : ${observaciones}">
+                <div class="small text-muted">
+                    <span th:text="${#temporals.format(o.fechaRegistro, 'dd/MM/yyyy HH:mm')}">01/12/2026 10:00</span> ·
+                    <span th:text="${o.usuario.username}">usuario</span>
+                </div>
+                <div class="texto-multilinea" th:text="${o.descripcion}">Observación</div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- CU-18 Subsanar observación: solo cuando la solicitud está Observada -->
+    <div class="card mb-3 border-danger" th:if="${s.estadoActual.nombre == 'OBSERVADA'}">
+        <div class="card-header fw-semibold text-danger">Responder a la observación</div>
+        <form th:action="@{/estudiante/solicitudes/{id}/subsanar(id=${s.idSolicitud})}" method="post"
+              enctype="multipart/form-data" class="card-body">
+            <div class="mb-3">
+                <label for="comentario" class="form-label">Respuesta</label>
+                <textarea id="comentario" name="comentario" class="form-control" rows="3" maxlength="1000"
+                          placeholder="Explique cómo subsanó lo observado"></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="archivos" class="form-label">Nuevos archivos (opcional)</label>
+                <input type="file" id="archivos" name="archivos" multiple accept=".pdf,.jpg,.jpeg,.png"
+                       class="form-control" data-max-bytes="5242880" th:attr="data-max-files=${maximoAdjuntos}">
+                <div id="archivos-aviso" class="text-danger small d-none" role="alert"></div>
+                <div class="form-text" th:text="'PDF, JPG o PNG; máximo ' + ${maximoAdjuntos} + ' archivos de hasta 5 MB cada uno.'">
+                    PDF, JPG o PNG; máximo 3 archivos de hasta 5 MB cada uno.</div>
+            </div>
+            <button type="submit" class="btn btn-danger">Enviar respuesta</button>
+        </form>
+    </div>
+
     <div class="card">
         <div class="card-header fw-semibold">Historial de la solicitud</div>
         <div class="table-responsive">

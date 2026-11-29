@@ -25,6 +25,11 @@
                     <li class="nav-item"><a class="nav-link" th:href="@{/admin/usuarios}">Usuarios y roles</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/admin/tipos}">Tipos de solicitud</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/admin/auditoria}">Auditoría</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/administrativo/solicitudes}">Bandeja</a></li>
+                </th:block>
+                <th:block th:if="${rolActual == 'PERSONAL_ADMINISTRATIVO'}">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/administrativo/solicitudes}">Bandeja</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/administrativo/solicitudes(alcance='MIAS')}">Asignadas a mí</a></li>
                 </th:block>
                 <th:block th:if="${rolActual == 'ESTUDIANTE'}">
                     <li class="nav-item"><a class="nav-link" th:href="@{/estudiante/solicitudes}">Mis solicitudes</a></li>
