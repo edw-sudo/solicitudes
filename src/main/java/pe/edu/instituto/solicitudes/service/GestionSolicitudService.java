@@ -54,7 +54,7 @@ public class GestionSolicitudService {
         this.auditoria = auditoria;
     }
 
-    // ------------------------------------------------------------------ CU-14 Bandeja
+    // ------------------------------------------------------------------ CU-15 Bandeja
 
     /** Bandeja con filtros. Estado TODOS: sin filtro de estado. Sin fechas: desde el inicio hasta hoy. */
     @Transactional(readOnly = true)
@@ -132,7 +132,7 @@ public class GestionSolicitudService {
         return s.estaEn(EstadosSolicitud.ATENDIDA) && puedeGestionar(s, actor);
     }
 
-    // ------------------------------------------------------------------ CU-15 Asignar o derivar
+    // ------------------------------------------------------------------ CU-16 Asignar o derivar
 
     /**
      * PENDIENTE: asigna el primer responsable y pasa a EN_PROCESO.
@@ -177,7 +177,7 @@ public class GestionSolicitudService {
         return s;
     }
 
-    // ------------------------------------------------------------------ CU-16 Actualizar estado
+    // ------------------------------------------------------------------ CU-17 Actualizar estado
 
     /** EN_PROCESO a OBSERVADA o ATENDIDA; OBSERVADA a EN_PROCESO. Observar exige indicar qué se debe subsanar. */
     @Transactional
@@ -209,7 +209,7 @@ public class GestionSolicitudService {
         return s;
     }
 
-    // ------------------------------------------------------------------ CU-17 Registrar observación
+    // ------------------------------------------------------------------ CU-18 Registrar observación
 
     @Transactional
     public Observacion registrarObservacion(String username, Long idSolicitud, String descripcion) {
@@ -232,7 +232,7 @@ public class GestionSolicitudService {
         return o;
     }
 
-    // ------------------------------------------------------------------ CU-19 Cerrar solicitud
+    // ------------------------------------------------------------------ CU-21 Cerrar solicitud
 
     /** ATENDIDA a CERRADA: registra la fecha de cierre; después no admite cambios. */
     @Transactional

@@ -12,7 +12,7 @@ import pe.edu.instituto.solicitudes.entity.Solicitud;
 
 public interface SolicitudRepository extends JpaRepository<Solicitud, Long> {
 
-    /** CU-12 Consultar mis solicitudes: solo las del estudiante conectado, la más reciente primero. */
+    /** CU-13 Consultar mis solicitudes: solo las del estudiante conectado, la más reciente primero. */
     @Query("""
            SELECT s FROM Solicitud s
            WHERE s.solicitante.username = :username
@@ -31,7 +31,7 @@ public interface SolicitudRepository extends JpaRepository<Solicitud, Long> {
     String ultimoCodigo(@Param("prefijo") String prefijo);
 
     /**
-     * CU-14 Bandeja administrativa (PB-09): filtros por código, tipo, estado, rango de fechas y responsable.
+     * CU-15 Bandeja administrativa (PB-09): filtros por código, tipo, estado, rango de fechas y responsable.
      * tipo = 0L: todos; estado = '': todos, 'ABIERTAS': los que no son finales; alcance: TODAS, MIAS o SIN_ASIGNAR.
      * La más antigua primero, para atender en orden de llegada.
      */

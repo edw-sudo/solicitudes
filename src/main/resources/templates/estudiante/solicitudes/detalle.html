@@ -63,7 +63,7 @@
         </ul>
     </div>
 
-    <!-- CU-18 Subsanar observación: solo cuando la solicitud está Observada -->
+    <!-- CU-19 Subsanar observación: solo cuando la solicitud está Observada -->
     <div class="card mb-3 border-danger" th:if="${s.estadoActual.nombre == 'OBSERVADA'}">
         <div class="card-header fw-semibold text-danger">Responder a la observación</div>
         <form th:action="@{/estudiante/solicitudes/{id}/subsanar(id=${s.idSolicitud})}" method="post"

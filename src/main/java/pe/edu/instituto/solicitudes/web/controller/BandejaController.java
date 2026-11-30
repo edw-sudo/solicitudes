@@ -25,7 +25,7 @@ import pe.edu.instituto.solicitudes.service.SolicitudService.ArchivoDescargado;
 import pe.edu.instituto.solicitudes.service.TipoSolicitudService;
 
 /**
- * Gestión administrativa de solicitudes (Sprint 3: CU-14 a CU-19).
+ * Gestión administrativa de solicitudes (Sprint 3: CU-15 a CU-21).
  * PERSONAL_ADMINISTRATIVO y ADMINISTRADOR (ver SecurityConfig: /administrativo/**).
  */
 @Controller
@@ -43,7 +43,7 @@ public class BandejaController {
         this.tipoService = tipoService;
     }
 
-    /** CU-14 Revisar bandeja (PB-09). Por defecto muestra las solicitudes abiertas. */
+    /** CU-15 Revisar bandeja (PB-09). Por defecto muestra las solicitudes abiertas. */
     @GetMapping
     public String bandeja(@RequestParam(defaultValue = "") String codigo,
                           @RequestParam(required = false) Long tipo,
@@ -65,7 +65,7 @@ public class BandejaController {
         return "administrativo/solicitudes/bandeja";
     }
 
-    /** Detalle con las acciones permitidas y la trazabilidad completa (CU-18, PB-13). */
+    /** Detalle con las acciones permitidas y la trazabilidad completa (CU-20, PB-13). */
     @GetMapping("/{id}")
     public String detalle(@PathVariable Long id, Authentication auth, Model model, RedirectAttributes flash) {
         Solicitud s;
@@ -90,7 +90,7 @@ public class BandejaController {
         return "administrativo/solicitudes/detalle";
     }
 
-    /** CU-15 Asignar o derivar (PB-10). */
+    /** CU-16 Asignar o derivar (PB-10). */
     @PostMapping("/{id}/asignar")
     public String asignar(@PathVariable Long id, @RequestParam(required = false) Long idResponsable,
                           @RequestParam(defaultValue = "") String motivo,
@@ -101,7 +101,7 @@ public class BandejaController {
         });
     }
 
-    /** CU-16 Actualizar estado (PB-11). */
+    /** CU-17 Actualizar estado (PB-11). */
     @PostMapping("/{id}/estado")
     public String cambiarEstado(@PathVariable Long id, @RequestParam(defaultValue = "") String nuevoEstado,
                                 @RequestParam(defaultValue = "") String comentario,
@@ -112,7 +112,7 @@ public class BandejaController {
         });
     }
 
-    /** CU-17 Registrar observación (PB-12). */
+    /** CU-18 Registrar observación (PB-12). */
     @PostMapping("/{id}/observaciones")
     public String observar(@PathVariable Long id, @RequestParam(defaultValue = "") String descripcion,
                            Authentication auth, RedirectAttributes flash) {
@@ -122,7 +122,7 @@ public class BandejaController {
         });
     }
 
-    /** CU-19 Cerrar solicitud (PB-14). */
+    /** CU-21 Cerrar solicitud (PB-14). */
     @PostMapping("/{id}/cerrar")
     public String cerrar(@PathVariable Long id, @RequestParam(defaultValue = "") String comentario,
                          Authentication auth, RedirectAttributes flash) {

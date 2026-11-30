@@ -26,8 +26,8 @@ import pe.edu.instituto.solicitudes.service.SolicitudService.ArchivoDescargado;
 import pe.edu.instituto.solicitudes.web.form.SolicitudForm;
 
 /**
- * Registro y seguimiento de solicitudes por el estudiante (Sprint 2: CU-11 a CU-13)
- * y respuesta a observaciones (Sprint 3: CU-18).
+ * Registro y seguimiento de solicitudes por el estudiante (Sprint 2: CU-11 a CU-14)
+ * y respuesta a observaciones (Sprint 3: CU-19).
  * Solo ESTUDIANTE (ver SecurityConfig: /estudiante/**).
  */
 @Controller
@@ -40,7 +40,7 @@ public class EstudianteSolicitudController {
         this.solicitudService = solicitudService;
     }
 
-    /** CU-12 Consultar mis solicitudes (PB-07), con búsqueda por código. */
+    /** CU-13 Consultar mis solicitudes (PB-07), con búsqueda por código. */
     @GetMapping
     public String listar(@RequestParam(value = "codigo", required = false) String codigo,
                          Authentication auth, Model model) {
@@ -82,7 +82,7 @@ public class EstudianteSolicitudController {
         return "estudiante/solicitudes/nueva";
     }
 
-    /** CU-13 Consultar estado actual (PB-08): detalle, adjuntos e historial de una solicitud propia. */
+    /** CU-14 Consultar estado actual (PB-08): detalle, adjuntos e historial de una solicitud propia. */
     @GetMapping("/{id}")
     public String detalle(@PathVariable Long id, Authentication auth, Model model, RedirectAttributes flash) {
         Solicitud s;
@@ -100,7 +100,7 @@ public class EstudianteSolicitudController {
         return "estudiante/solicitudes/detalle";
     }
 
-    /** CU-18 Subsanar observación: respuesta y/o nuevos adjuntos cuando la solicitud está Observada. */
+    /** CU-19 Subsanar observación: respuesta y/o nuevos adjuntos cuando la solicitud está Observada. */
     @PostMapping("/{id}/subsanar")
     public String subsanar(@PathVariable Long id, @RequestParam(defaultValue = "") String comentario,
                            @RequestParam(value = "archivos", required = false) List<MultipartFile> archivos,

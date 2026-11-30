@@ -36,7 +36,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
                          @Param("rol") String rol,
                          @Param("activo") Boolean activo);
 
-    /** Responsables a los que se puede asignar o derivar una solicitud (CU-15). */
+    /** Responsables a los que se puede asignar o derivar una solicitud (CU-16). */
     @Query("""
            SELECT u FROM Usuario u
            WHERE u.rol.nombre = :rol AND u.activo = true

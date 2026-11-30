@@ -98,7 +98,7 @@ public class SolicitudService {
         return guardada;
     }
 
-    // ------------------------------------------------------------------ CU-12 / CU-13 Consultas
+    // ------------------------------------------------------------------ CU-13 / CU-14 Consultas
 
     /** Mis solicitudes, con filtro opcional por código. */
     @Transactional(readOnly = true)
@@ -142,7 +142,7 @@ public class SolicitudService {
         return new ArchivoDescargado(a.getNombreArchivo(), a.getTipoArchivo(), storage.descargar(a.getUrlStorage()));
     }
 
-    // ------------------------------------------------------------------ CU-18 Subsanar observación
+    // ------------------------------------------------------------------ CU-19 Subsanar observación
 
     /**
      * Solicitud OBSERVADA: el estudiante responde con un comentario y/o nuevos adjuntos.
@@ -227,7 +227,7 @@ public class SolicitudService {
                         + " en la tabla estado_solicitud (ejecute docs/sql/sprint2_solicitudes.sql)"));
     }
 
-    /** RF-06: hasta 3 archivos PDF, JPG o PNG de máximo 5 MB; el tipo se verifica por su contenido. */
+    /** CU-12 Adjuntar archivos (RF-06): hasta 3 archivos PDF, JPG o PNG de máximo 5 MB; el tipo se verifica por su contenido. */
     private List<ArchivoValidado> validarArchivos(List<MultipartFile> archivos) {
         List<ArchivoValidado> validos = new ArrayList<>();
         if (archivos == null) return validos;
